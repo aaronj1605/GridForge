@@ -1,4 +1,4 @@
-# GridForge 2.22 Beta 12
+# GridForge 2.22 Beta 1
 
 ## Install in Autodesk Fusion
 
