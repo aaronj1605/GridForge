@@ -1,0 +1,153 @@
+GridForge 2.8   |   New controls and print examples
+
+The standard grid is 12.7 mm. M5 through holes and slot widths start at
+5.3 mm. All lengths below are in millimeters. The illustrated examples
+are in Guides/Options-2.8.png. Matching STEP and STL models are under
+Models/Updates-2.8. Each STL uses millimeters and contains one body.
+
+Wheel and Tire
+
+1. Choose Wheel and Tire. Generate wheel and Generate tire start checked.
+   Leave both on to get two separate bodies ready for different materials.
+   Clear either one to create just the other part. Save a named preset to
+   make replacement tires later without re-entering the wheel dimensions.
+2. Enter Wheel OD and Wheel / tire width. The OD is the base circle before
+   adding teeth. Width is the tire seat. Each lip adds 1.2 to the wheel
+   width. The shaft opening and mounting rows belong to the wheel only.
+3. Enable Interlocking teeth. Pick Rounded, Trapezoidal or Triangular.
+   Tooth count 0 selects a count near 7 mm pitch. Tooth depth is radial.
+   Radial tooth clearance defaults to 0.20. The mating profile uses the
+   same phase and count. Tire radial wall is measured beyond the pockets.
+4. With lips off, slide the tire on from either end. One lip provides a
+   stop. Two lips require a stretch fit and may need print supports. The
+   teeth resist rotation. Check axial retention separately.
+5. For a smooth tire, Tire ID adjustment applies once to the diameter.
+   The interlocking option uses radial clearance instead.
+
+The three Pair examples use 50.8 wheel OD, 12.7 width, 8.15 bore, 16
+teeth, 1.4 depth and 0.20 radial clearance. Rounded has no lips,
+Trapezoidal has one, Triangular has two. Assemble the STEP examples
+concentrically and raise the tire 1.2 when a lower lip is present.
+
+Plates and spacers
+
+Choose Plate > Plate pattern > Slot only. Horizontal repeats one slot per
+row. Vertical repeats one per column. End holes + slot uses the same
+direction control. First row and First column limit the active grid.
+For a 4 x 7 plate the standard slots measure 43.4 x 5.3 horizontally or
+81.5 x 5.3 vertically. The bearing clearance rules still trim or split
+slots. For 4 x 7 with a 608 at the center see Vertical-608.
+
+Spacer length starts at one shared plate thickness, 3.175. Multiple of
+thickness multiplies the shared value. Custom length sets the exact base
+length. Extra length adds clearance once. For 3.275 use one thickness plus
+0.10. Regenerate to follow later changes in the shared profile.
+
+Mounting rows and grid compatibility
+
+Bearing Mount, Circular plate, Wheel and Tire, Pulley, GT2 pulleys and
+gears use Standard grid by default in the dialog. The part axis is the
+reference grid point. Each row of a rotating part can be round holes,
+radial slots or curved slots. Up to three rows can be combined. Choose
+Mounting rows under Part dimensions or Bolt circles under Circular
+mounting patterns for gears. Set the count to 0 to disable all rows.
+
+  Grid steps 1 at 0°       Centers 12.7 from the axis, 25.4 bolt circle.
+  Grid steps 2 at 0°       Centers 25.4 from the axis, 50.8 bolt circle.
+  Grid steps 1 at 45°      Centers at ±12.7 in both X and Y for 4 holes.
+
+Use 1, 2 or 4 equally spaced positions and 45° rotation increments on a
+standard row. The generator checks the actual center coordinates. For
+slots this applies to the nominal middle position along the slot. Custom
+spacing allows independent diameters and angles. Off-grid centers appear
+in the result. A finite plate must still be large enough and have holes
+at the selected positions.
+
+For a standalone bearing, Standard grid uses two or four mounting
+positions and computes the first safe grid radius. At 0° the default
+two-arm 625 and 608 mounts span 50.8, fitting holes 1 and 5 on a five-hole
+beam with the shaft at position 3. Bearing arm slots start on the grid.
+Select Custom spacing for three arms, arbitrary angles or a custom pitch.
+
+Curved slots use the travel of the fastener center. Automatic calculates
+the sweep from the spacing, fastener head, slot width, bridge and edge
+bevel allowance. Degrees and Arc length in mm override that sweep. Leave
+a 3 mm bridge as a starting point. Each radial slot takes a travel in mm
+between its rounded end centers. Available travel in an assembly also
+depends on the mating part and hardware.
+
+Auto-align spokes uses a bridge of the first curved row as a reference.
+Other custom curved rows rotate to share that direction. Standard rows
+that cannot share it require a different rotation or clearing the option.
+Use matching counts for a bridge at every spoke. Windows stay outside a
+continuous mounting band. The generator reserves space for the hub, rim,
+fasteners and track or tooth roots. Checks are conservative between rows.
+If a cut is rejected, increase diameter or reduce the count or travel.
+Every generated body must remain connected.
+
+Circular plate with V-groove
+
+Enable V-groove. The default angle is 45° from a flat face on each side,
+for a 90° included angle. Print flat and inspect the upper slope in the
+slicer. Automatic depth leaves a 0.90 lip per side. A 3.175 thick plate
+with zero flat bottom has a 1.375 wide opening and 0.6875 depth. Increase
+stock thickness for a deeper groove. A custom depth must fit between the
+two lips and clear every mounting feature. The outside diameter stays fixed.
+
+Shaft collar and Axle coupling
+
+Choose Round, Square or Square with 45° corners. Body width 0 and length
+0 calculate stock from the shaft, head clearance, wall and screw count.
+For a square body the width spans both outer faces. For a round body it
+is the diameter at the back of the clamp. The ears project farther.
+
+Presets of 3, 4, 5, 6, 8, 10 and 12 use Bore adjustment, initially +0.15.
+Custom shaft also takes a diameter adjustment. Exact bore uses the final
+diameter directly. Use M5 fit follows the shared bolt size. Axle coupling
+adds a Second shaft control. Different bores meet at the halfway point.
+The Coupling-5-to-8 example has 5.15 and 8.15 finished diameters.
+
+Select one or two screws per shaft end. For a coupler this gives two or
+four screws in total. M3, M4, M5 and Custom sizes are available.
+  Through with nut     One diameter across both clamp ears.
+  Captured hex nut     Set the actual nut pocket width and depth.
+  Thread into plastic  Entry clearance plus a smaller plain pilot.
+  Custom diameters     Set both independently, initially 5.3 and 5.0.
+
+Pilot diameter 0 suggests 2.5, 3.3 or 4.2 for M3, M4 or M5 as trial
+sizes. These are modeled holes without threads. Check printed dimensions
+and screw type on scrap. A true 5.0 hole gives no nominal engagement with
+a 5.0 screw. The 5.3 / 5.0 custom combination is included for fit testing.
+Inspect horizontal holes and nut pockets for bridging or support needs.
+
+Pulleys and TPU belts
+
+Choose Center type on Pulley or GT2 pulleys. A square or hex shaft
+dimension is across flats. Bearing seat enables the preset or custom
+dimensions, shoulder and pocket depth. Depth 0 uses the bearing width.
+Seats on both faces cuts a second pocket and requires at least 1.2 of
+material between pockets. The lower shoulder may need support. Add a hub
+or increase the width if necessary. The bearing depth should suit the
+actual hardware. A shallow pocket will leave the bearing projecting.
+
+Mounting rows and spoke windows can be used on smooth or toothed pulleys
+with enough material. Select either member of a GT2 pair or both. A
+small pulley may fit the bore alone. Start with GT2-64T-slots for a
+larger example. The separate tensioner kit retains its own fixed layout.
+
+TPU backing at root defaults to one configured outer line, 0.42 on the
+built-in profile. Choose one through four lines or Custom thickness.
+The generator reads the add-in profile. Set it to match your slicer.
+Check first and middle layers for continuity, especially with a 0.50 first
+layer line. Try 2 lines (0.84) if the single line breaks up. Cord grooves
+retain the chosen thickness underneath. Include wrapping jig stays off
+by default. Models/Timing contains earlier examples with thicker backing.
+
+Installation and verification
+
+Install only the inner GridForge folder. See START-HERE.txt for
+the update procedure. Old Wheel and Tire recipes open in the combined
+menu with the original body selected. Old custom settings may take
+priority over defaults. Load Factory defaults to start with 2.8 values.
+The example geometry was checked outside Fusion. Desktop behavior and
+printed fits need confirmation on the intended printer.

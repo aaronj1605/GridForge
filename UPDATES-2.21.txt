@@ -1,0 +1,16 @@
+GridForge 2.21 for Autodesk Fusion
+
+Stop GridForge, back up the installed folder and replace its contents
+with the contents of the new GridForge folder. Restart Fusion and run
+GridForge 2.21. Keep your existing .gridforge settings.
+
+The dialog reuses the previous layout when geometry inputs are unchanged.
+In a simulated 10-column plate edit with Outside only and Hole offset,
+the edit, validation and repeated reads used one offset calculation.
+Version 2.20 used six. This counts calculations, not Fusion rendering time.
+
+For 3.175 mm stock, a pocket that leaves less than 1 mm now shows a
+maximum depth of 2.175 mm. Slot errors give a minimum number of active
+positions. Overlapping grid spacers show the required grid spacing.
+
+The full and GitHub editions include desktop checks in Skyedive.txt.

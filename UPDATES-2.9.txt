@@ -1,0 +1,61 @@
+GridForge 2.9   |   Wheel slots and dialog help
+
+The fastest way to check the new controls
+
+1. Open Presets and revisions. Choose Factory defaults if old dimensions
+   are still loaded. Then choose Wheel and Tire in Part.
+2. Leave Generate wheel and Generate tire selected. Live preview starts
+   on for this part. You can turn it off while entering dimensions.
+3. In Part dimensions, choose one mounting row and set Row 1 pattern to
+   Radial slots. Leave Row 1 radial travel at 0 for automatic sizing.
+4. Check the size below Live preview. The wheel gets the slots. The tire
+   remains a separate continuous ring. Click OK to keep both parts.
+
+Example settings
+
+Use the 50.8 mm wheel, 12.7 mm width, standard 5.3 mm M5 fit, 10 mm bolt
+head and one row. These examples place the slot midpoints 12.7 mm from
+the shaft. Keep the rotation at zero and spoke windows off.
+
+Spacing          Count    Travel input    Overall slot length x width
+Standard grid      4        0 auto             15.4 x 5.3 mm
+Standard grid      4        4 mm                9.3 x 5.3 mm
+Custom spacing     6        0 auto             10.7 x 5.3 mm
+Custom spacing     6        4 mm                9.3 x 5.3 mm
+
+Custom examples use a 25.4 mm circle diameter. The two extra positions
+are part of an equally spaced six-slot circle. Only the positions on the
+X axis fall on the standard grid at this rotation.
+
+A 4 mm travel allows the bolt center to move 2 mm in either direction
+from the midpoint. Add the slot width to get the full length. Measure
+through the straight wall of a cut. The entry chamfer makes the opening
+larger at the surface. With an 8 mm shaft preset and 0.15 mm adjustment
+the first example gives 7.25 mm travel and a 12.55 mm slot.
+
+What to check if OK or preview is unavailable
+
+Read the message near the top. Standard grid accepts 1, 2 or 4 locations
+per row, with rotation in 45 degree steps. For 6 use Custom spacing. For
+8 try Custom spacing with a 32 mm circle. Keep Mounting rows at 1 unless
+you need more than one concentric row.
+
+If you enter a travel that is too long, reduce it or enter 0. Automatic
+travel considers the center opening, neighboring bolt heads, wheel rim
+and any spoke windows. It keeps the selected row centers and slot count
+fixed. It can still reject a combination if there is too little room.
+For multiple rows, try a larger wheel. Each extra row at the standard
+pitch needs more space. For two rows try a 76.2 mm wheel.
+
+If the axle has a bolt head, washer or collar on the same face, check
+that hardware separately. The center clearance uses the opening or
+modeled hub. The four-slot 4 mm travel example leaves 10.7 mm from
+the axle to the closest possible mounting bolt center.
+
+Radial travel is independent of curved slot arc length. The 0 setting
+also sizes radial slots on circular plates and pulleys. Gears retain
+their separate travel setting. Existing 2.8 recipes retain their active
+manual travel. Each wheel slot is checked near both end caps as well as
+at its midpoint. The wheel and tire files in Models/Updates-2.9 show the
+first example. The supplied STEP and STL files were checked offline.
+Fusion behavior and the printed fit still need a local check.

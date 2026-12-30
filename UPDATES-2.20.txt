@@ -1,0 +1,15 @@
+GridForge 2.20 for Autodesk Fusion
+
+This release reorganizes the add-in. The menus, part dimensions and
+saved settings format are unchanged. Older presets remain readable.
+
+Stop GridForge in Fusion. Back up the installed folder, then replace
+its contents with everything inside the new GridForge folder. The five
+new Python modules are required. Keep GridForge.py and GridForge.manifest
+directly inside the registered folder. Restart Fusion and check that the
+Create menu shows GridForge 2.20. Leave the .gridforge settings directory
+in your home folder in place.
+
+For a quick check, preview a plate and an existing preset. Verify the
+hole pattern and dimensions, then cancel and check for leftover bodies.
+For detailed checks use Skyedive.txt in the full or GitHub package.

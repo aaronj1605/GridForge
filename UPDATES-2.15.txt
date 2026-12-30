@@ -1,0 +1,91 @@
+GridForge 2.15 for Autodesk Fusion
+
+Getting started
+
+Open General Settings at the top of the Part menu. It opens first each
+time. Use Shared dimensions and printer to set the pitch, plate thickness,
+fastener dimensions and print profile. The factory values still use a
+12.70 mm grid, 3.175 mm stock and 5.30 mm clearance holes. Build mode,
+end shape, corner radius, chamfers and the bracket orientation are also
+available on this page. Parts use the settings that apply to them.
+
+Choose a part to try the settings in this session. Save defaults keeps them
+on this computer and leaves the command open. OK on General Settings saves
+and closes without creating geometry. Restore factory defaults loads the
+original values into the form. Save to keep the change. This leaves your
+named presets and existing models intact.
+
+Changing a shared setting on a part checks Override defaults for this part.
+For example, changing a plate to 4 mm keeps the other part types at the
+general thickness. Clear the checkbox to use the general values again.
+Override local dimensions still exposes the individual sizes, such as a
+different through diameter or nut clearance. Part overrides last while
+the command is open. Use a named preset to keep the complete configuration.
+Presets and revisions > Load settings > Last used recalls the last part
+saved with Save as Last used after OK enabled. Live preview remains a
+separate preference that is remembered immediately.
+
+Teardrops for printing
+
+Under Shared dimensions and printer, choose Horizontal holes.
+
+  Round is the default. Slight teardrop puts a short flat across the top
+  of a 45 degree roof. On a 5.30 mm hole the rise is 0.40 mm, with about
+  1.40 mm of flat bridging at the top. Full teardrop extends the slopes
+  to a point, about 1.10 mm above the circle. Custom teardrop accepts a
+  slope from 25 to 65 degrees and a rise in mm. The dialog reports the
+  maximum rise for the current clearance and slope.
+
+  The profile preserves the circular bolt clearance and center. It applies
+  to sideways structural mounting holes. Vertical bores, shaft fits and
+  bearing seats stay round. Include upright slot ends adds a roof only to
+  the top end of a straight slot running in the up direction. A crosswise
+  slot can still require a bridge or supports. For recessed fasteners,
+  keep the through hole round or print the recessed face flat.
+
+  Automatic follows the generated orientation. With the normal 90 degree
+  bracket upright, the holes in the vertical leg get the roof. The base
+  stays round. Lay bracket / channel on side changes the automatic axis.
+  For a different slicer orientation, choose the original model axis that
+  will point up on the bed. This choice changes the roof direction only.
+  Example: for a beam printed on its long edge, choose +Y or -Y to match
+  the edge that faces up. Check the orientation in the slicer.
+
+  Shaped cuts use Fixed size. Regular parametric holes remain available
+  with Round. Inspect the sliced layers before printing a complete set.
+  Nozzle, material, cooling and part orientation affect the result.
+
+Hex pockets and preview
+
+  Use Beam > 7 positions > End holes + slot > Hex nut pocket. Look at the
+  underside. Both ends should have an 8.20 mm across-flats cut around the
+  through hole. At 1.50 mm deep, the remaining floor is 1.675 mm.
+  Plate > 7 columns > 4 rows > Corners only uses the same cut at all
+  four corners. These values assume factory settings.
+
+  The add-in positions hex vertices before connecting the six sides. If
+  Fusion rejects a constrained outline, the command retries that sketch
+  with fixed coordinates and reports it. Rebuild the part to change nut
+  size or hole location after that fallback. Solid checks sample the pocket
+  walls, corners and floor. A failed preview requests a cleanup pass.
+  Edit the field or use Refresh preview to retry.
+
+Spacers
+
+  Connected circle keeps the original bolt circle and connects the pads
+  with curved strips. Link width defaults to 3.20 mm. Spacer OD controls
+  the material around the bolts. For a continuous broad band, choose
+  Full-width ring. Connected polygon retains straight links. Connected
+  grid makes a row or a rectangular array. Old 2.14 full bands load as
+  Full-width ring. Saved narrow rings load as Connected circle.
+
+  With four pads at one grid step, the centers lie on a 25.40 mm diameter
+  circle. Set the count to five and choose 25.40 mm radius for a
+  50.80 mm bolt circle with 72 degrees between centers. The centers of
+  a regular five-hole circle cannot all fall on a square plate grid.
+
+Full package
+
+Guides/Parts-2.15.png shows six examples. Models/Updates-2.15 contains
+16 STL and STEP pairs. Use millimeters. Skyedive.txt lists checks to run
+in Fusion. Developer/README.txt covers the independent geometry tests.

@@ -1,0 +1,150 @@
+GRIDFORGE 2.18.1    |    2 mm TIMING DRIVES
+
+The 45 degree transition now begins at the tooth tips after the belt
+width and both clearances. See Models/Updates-2.14/GT2-30T-45.step.
+
+Single pulley is the starting selection. Choose Complete drive to
+include the second pulley and belt. Pulley dimensions for groove and
+flange adjustments appear under Show pulley adjustments.
+
+Include wrapping jig is off by default for Complete drive and TPU belt.
+A belt alone creates one ring with internal teeth. Turn the checkbox on
+for the rigid outer-tooth tool, or choose Wrapping jig to make it later.
+Jig radial relief appears only when making a jig.
+
+TPU backing at root now follows the selected profile. Choose 1, 2, 3 or
+4 outer lines, or enter Custom thickness. With the built-in 0.42 line,
+these are 0.42, 0.84, 1.26 and 1.68. Models/Timing and the original
+guide show the earlier 0.63 default. Models/Updates-2.8 includes a new
+60 tooth one-line belt. See UPDATES-2.8.txt for bores, dual bearing
+seats, mounting rows and spoke options.
+
+First trial
+
+1. Select GT2 pulleys and belts, then Complete drive in Basic dimensions.
+   Use 24T and 48T, five shaft spaces, Fit to grid and a 6 mm belt.
+   Or open the ready-made files under Models/Timing/Drive.
+
+2. Print the two pulleys in rigid material, bores vertical, with the
+   square lower flange on the bed. Print the TPU loop separately as a
+   flat ring. Its teeth face inward. The wrap jig is a rigid tool.
+   Guides/GT2-guide.png shows the optional jig with the drive.
+
+3. Check that the slicer produces a continuous wall behind every tooth.
+   With a 0.4 mm nozzle and 0.42 mm outer line, inspect both the first
+   layer and the middle layers. One line of backing can need
+   variable line width. If the back has breaks, try Models/Timing/
+   Thicker-back (0.90 mm). Inspect the pulleys for filled tooth grooves.
+   Keep XY scaling at 100% for the first test.
+
+4. Put both pulleys inside the bare loop before mounting the shafts. Use
+   positions 1 and 6 on the 12.7 grid. Keep both tracks in the same plane.
+   The 5.3 bores have clearance on an M5 axle. To transmit torque, use a
+   matching D shaft or provide a separate mechanical connection. The
+   example for 8 mm shafts uses 8.15 bores and still needs retention.
+
+5. Turn by hand and check that the teeth seat and release for a full belt
+   revolution. Test before and after reinforcing. A cut belt splice,
+   a thick seam or excess tension can affect how it tracks.
+
+What the numbers mean
+
+The two pitch diameters are 15.279 and 30.558. The nominal land diameters
+are 14.771 and 30.050. The driver advances the belt 48 mm per revolution.
+The driven pulley makes one turn for every two turns of the driver.
+
+At 63.50 centers the ideal pitch path is 199.920. Rounding to a whole
+tooth gives 100 teeth and 200 mm. The calculator solves for 63.540 centers
+and displays +0.040. Positive means move the shafts farther apart, negative
+means move closer. This is an unloaded geometric fit. Printed dimensions,
+tension and backing stiffness can have a larger effect than this difference.
+
+The 200 mm length follows the pitch line, not the outside of the loop.
+For the standard unshortened belt, the outside diameter is 63.994 and
+its circumference is about 201.0. The nominal belt has 0.75 tooth height
+and 0.42 backing. The 6 mm width runs parallel to the shaft. Side play of
+0.30 per edge leaves 6.60 between the flange transitions.
+
+Using cloth or cord
+
+Cloth wrap and Plain TPU have the same smooth outside. Cloth wrap also
+reports the circumference before seam allowance. The fabric and adhesive
+are supplied separately. Test adhesion and flex on scrap first.
+
+Fit the loop to the toothed jig without stretching it. Trial-fit a thin
+cloth strip, trim it to the printed width and bring the ends together
+without a bulky overlap. Keep adhesive away from the teeth, edges and
+jig. Let it cure as directed for the adhesive before removing the loop.
+The jig supports the resting shape. It cannot set tension on the drive.
+
+Cord grooves and Cord and cloth add raised material around the belt.
+The default two channels are 0.30 deep with 45 degree sides and 0.40 flat
+floors. The full backing remains beneath them. Keep the cord flush before
+adding cloth. Each groove follows its own circumference.
+
+Start at 0% shortening. A positive value reduces the relaxed pitch length
+of both belt and matching jig without changing the pulley teeth. Negative
+values make a longer ring. Print compensation is an experiment. A tight
+wrap may prevent stretching or shift the effective pitch as the belt bends.
+Do not shorten a reinforced belt without testing it. An outside wrap does
+not reproduce the internal tension members in a commercial timing belt.
+
+Generator options
+
+Complete drive and Pulley pair
+  Choose preset or custom numbers of teeth from 16 to 150. For automatic
+  selection choose Match ratio on grid. Enter driver and driven tooth
+  proportions. Driver 1, driven 2 gives a 2 to 1 speed reduction.
+  The search tests exact ratios from 16 to 80 teeth per pulley. Among
+  feasible pairs it chooses the least center adjustment, then the smaller
+  driver. Each candidate must fit both bores and any active rows or
+  spoke windows. With three spaces, driver 1, driven 2 and one standard
+  mounting row on Driven, expect 33T and 66T with an 89T belt and
+  38.040 mm nominal centers. See Models/Updates-2.12. Without the row,
+  the same search gives 26T and 52T. Check counts and shift before OK.
+  Fit to grid selects a whole belt tooth count. When using a purchased
+  belt, select Pitch length in mm or Belt teeth. Example with 200 mm
+  gives 100 teeth. Odd millimeter lengths are invalid at a 2 mm pitch.
+  Pulley pair omits the belt and jig. A custom second bore is round.
+  For two different center styles, make the pulleys individually.
+
+Single pulley and Double or stepped pulley
+  Set equal tooth counts for double tracks, or different counts for a
+  step. The larger stage prints first. Both tracks use the same width
+  and center. Choose flanges, taper and optional hubs. Square upper
+  flanges and bottom hubs may require support. A smooth hub adds stock
+  around the axle. It does not grip a shaft by itself.
+
+TPU belt and Wrapping jig
+  Fit to grid uses the displayed pulley counts. When reproducing a belt
+  from an automatic pair, enter the calculated belt tooth count directly.
+  Match tooth count, shortening and belt width for the jig. Default
+  radial jig relief is 0.14. The X1C profile checks the diameter of each
+  individual ring against 256 mm. Arrange parts separately in the slicer.
+
+Idlers and tensioner
+  A smooth idler contacts the outside. A toothed idler contacts the teeth.
+  Select Bearing seat for an idler that spins on a bearing. The kit uses
+  one 625 bearing, an M5 axle, a spacer and a sliding plate. Insert the
+  bearing from the top. The spacer extends through the rear relief from
+  the plate to the inner race. Check that it clears the seal and shoulder.
+  Secure the axle through the round hole. Run two frame bolts through
+  the parallel slots, two pitches apart. Orient travel across the slack
+  span. Use spacers as needed to match the drive plane and verify free
+  rotation. The two-pulley calculator excludes any idler deflection.
+
+Form and verification
+
+The nominal 2GT belt dimensions use a 0.254 pitch-line offset, 0.75 tooth
+height, R0.555 crown, R1 flanks and R0.15 blends. Circular arcs approximate
+the wrapped section. The printed pulley uses a matching relieved groove,
+with 0.06 extra depth and 0.03 per side by default. Lower side play leaves
+wider pulley lands. The track stays full width before the flange tapers.
+These are prototype profiles. Check a commercial belt against one printed
+pulley before making a batch. Fit under load has not been tested.
+
+Reference drawings and belt sizing
+https://www.powertechno.co.jp/images/catalog/CAT_B02_02.pdf#page=33
+https://us.misumi-ec.com/pdf/fa/2010/p1097.pdf
+https://www.gates.com/content/dam/documents-library/catalogs/light-power-and-precision-manual.pdf
+https://courses.ideate.cmu.edu/16-223/f2022/text/code/timing-belt-calculator.html

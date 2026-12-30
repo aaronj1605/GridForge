@@ -1,0 +1,119 @@
+GridForge 2.18.1   |   Bearing plates and mounts
+
+Box channel and 90 degree gusset web seats are covered in UPDATES-2.14.txt.
+
+Flat triangular gussets now support bearing seats. See UPDATES-2.13.txt
+for center positions and the differences from rectangular plates.
+
+Dimensions are in millimeters. The base grid is 12.7, the default M5
+clearance is 5.3, and the default plate thickness is 3.175. Use the
+provided STEP or STL examples in Models/Bearings for a quick preview.
+
+4 x 7 plate with a 608 bearing
+
+1. Choose Plate. Set Columns to 4, Rows to 7 and Plate pattern to All holes.
+2. Check Include bearing mounts. Leave Extend plate around bearings on.
+3. In Bearing 1, select Corner offsets and Lower left. Enter 10 for X
+   and 12 for Y. Select 608. Leave Seat OD adjustment at +0.15 and
+   Housing wall at 3.
+4. Read the result and turn on Live preview. Expect 24 holes, a 22.15
+   diameter pocket 7 deep, a 19.2 rear opening and a 28.15 housing OD.
+   Outside only keeps 15 holes. Corners only keeps 3.
+5. The 50.8 x 88.9 base gains 4.075 on the left and 2.075 on the bottom
+   at the housing. Overall size is 54.875 x 90.975. The original grid
+   stays in place. The center remains 10 and 12 from the original edges,
+   even though the new outermost edges are farther away.
+6. For a strict 50.8 x 88.9 envelope, clear Extend plate around bearings.
+   The generator rejects this position. Try X 16 and Y 16 or a smaller
+   bearing. Leave enough room for the housing next to rounded corners.
+
+Adding bearings
+
+Set Bearing count from 1 to 8. Each numbered group has its own location.
+With the shared specifications box checked, all bearings use the size,
+fit, shoulder and wall from Bearing 1. Clear it to mix sizes.
+Choose one of these positions in each group.
+
+  Auto along long side     Centers one bearing. Spaces several by a whole
+                           number of pitches along the longer dimension.
+                           Changing count or size recalculates auto centers.
+  Plate center             Half of the original width and height.
+  Grid position            Column 1, row 1 is 6.35 from the lower left
+                           with the standard grid. Index from 1.
+  Between grid positions   The space above and to the right of a grid
+                           point. Column 1, row 1 gives X 12.7, Y 12.7.
+  Corner offsets           X goes inward horizontally, Y inward vertically
+                           from any original corner, before rounding.
+
+Auto uses the number of the group and the total count even if you set
+other centers manually. If housings conflict, the result gives the minimum
+center distance. Use different positions or increase the plate dimensions.
+The results show all centers from the lower left of the original plate.
+
+Clearance and saving material
+
+The generator checks each requested hole against each housing. It uses
+the bolt head, nut corners, through opening and any larger recess. Extra
+clearance adds radial space, 0.25 by default. With the default 608 and
+plain holes, a bolt center must be at least 19.325 from the bearing axis.
+Changing Bolt head OD in Shared dimensions and printer changes this test.
+Check washers, tool access and moving parts separately.
+
+Choose Slot only, End holes + slot or Custom rows for slots. Split or
+shorten leaves room for rounded ends and both chamfers. The bridge at
+the finished face must hold three inner extrusion lines or 1.35 mm,
+whichever is larger. When two adjacent segments cannot each retain
+0.9 mm of travel, the shorter one is dropped. Keep longest section
+keeps one per original slot. Remove affected slots drops any slot with a conflict.
+Slot width follows the M5 fit. Custom rows and slots keep the original
+plate generator's restrictions on recesses and filament saving.
+
+A saving window whose bounds enter a housing's protected area stays solid.
+For Open center this may close the entire window. A grid of smaller
+windows often keeps more openings. The result counts retained windows.
+Each bearing part builds as one fixed-size solid. Use saved settings or
+Prior build to revise it. Plain plates still support the normal build modes.
+
+Standalone Bearing Mount
+
+Select Bearing Mount under Part. Choose Mount style in Basic dimensions.
+Open Shaft, bearings and hub. Choose a bearing preset or Custom.
+
+  Arms              2 to 12 evenly spaced arms. Use 1 to 10 holes per arm
+                    or one radial slot per arm. For four holes use 2 arms
+                    with 2 holes each, or 4 arms with 1 each.
+  Square flange     Four positions at the corners of a bolt square.
+  Circular flange   2 to 24 equally spaced positions on a bolt circle.
+  Housing only      One bearing seat and rear shoulder, no mounting holes.
+
+Standard grid uses 2 or 4 mounting positions by default. Choose Custom
+spacing for other counts or off-grid positions. In Custom spacing a
+spacing of 0 uses the grid. First bolt radius is the distance from the
+shaft to the first fastener center, or the inner center of a slot. Zero
+selects the first safe grid increment. Automatic square sizing uses a
+whole-pitch bolt square. Arm length is center to tip. Zero leaves half a
+grid pitch past the final center. Slot travel is the distance between the
+centers of the rounded ends. Rotation applies to the entire pattern.
+Arbitrary arm angles and bolt circles may place holes off the square grid.
+For grid mounting use 2 or 4 unrotated arms or the automatic square flange.
+
+Fit and printing
+
+The menus show 625, 626, 678ZZ, 688ZZ, 608, 6000 and 6001 with their
+dimensions. For 8 mm shafts choose 678ZZ (8 ID × 12 OD × 3.5 W),
+688ZZ (8 ID × 16 OD × 5 W) or 608 (8 ID × 22 OD × 7 W). All values
+are nominal millimeters. Custom accepts separate values.
+The ID describes the bearing bore. Rear
+opening 0 calculates a shoulder. Enter the diameter manually to clear
+the rotating race, seal and shaft hardware. Verify against the bearing.
+A bearing with its own external flange may require an extra counterbore.
+
+Seat OD adjustment is diametral. For example, +0.15 adds 0.075 per side.
+Start with a Housing only test print, flat base down and pocket up. The
+wall minimum is 1.35. Check the slicer and test the part with real hardware.
+The shoulder stays flat. Small perimeter segments and boss arcs at arm or
+plate junctions can stay sharp to preserve the wall. The Chamfers group has separate
+controls for bearing entrances, hub rims, openings, slots and outer edges.
+
+The supplied models come from the same recipes built in OpenCascade.
+They have been checked digitally. Fusion desktop and printer tests remain.

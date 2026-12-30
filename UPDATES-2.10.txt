@@ -1,0 +1,59 @@
+GridForge 2.10   |   Wheels and bearing mounts
+
+Preview one part
+
+Choose Wheel and Tire. Keep Live preview checked, then select Generate
+wheel, Generate tire or both. The two output checkboxes are above Part
+dimensions. If both are clear, choose either one to resume. A preview
+request is queued when the command opens or the selection changes.
+Fusion's normal preview cancels the extra request. Clear Live preview
+if you want to change settings without generating temporary bodies.
+
+Match a bearing holder
+
+1. Choose Bearing Mount and set up the bearing, mount shape and holes.
+   You can also load a saved bearing mount preset.
+2. In the same dialog, change Part to Wheel and Tire. Check Generate
+   wheel and choose the shaft size under Part dimensions.
+3. Click Copy bearing holes. Review the wheel diameter and hole count.
+   A wheel that needs more room grows to a whole number of grid pitches.
+   An already large enough wheel keeps its diameter. The matching tire
+   follows the wheel diameter.
+4. Confirm the settings, then click OK. To generate a separate holder,
+   switch back to the same Bearing Mount settings in another build.
+
+This is a one-time copy from the generator controls. It does not inspect
+a selected body or change existing components. If you change the mount,
+copy again. It replaces the shared row settings with round holes and
+leaves the wheel bore unchanged. Save a named preset first if you want
+to reuse a particular row layout. Plate, pulley and wheel patterns use
+shared controls. Inspect them before building a different part.
+
+The tool copies up to three rows. For slotted mounts the wheel holes
+line up with the innermost bolt centers. A housing without a mounting
+pattern and mounts with more than three rows cannot be copied. Use the
+manual row controls for a subset or for a custom slot pattern.
+
+Default sizes at 12.7 mm grid pitch
+
+The original 50.8 mm wheel starts with four 5.3 mm holes on a 25.4 mm
+bolt circle. Opposite holes are 25.4 mm apart. The standard 625 and
+608 two-arm holders use a 50.8 mm bolt circle. To match them manually,
+use one row, two positions, two grid steps, rotation 0 degrees and
+a 63.5 mm wheel. Use four positions for four arms. For square flanges
+the angles and distances differ. Copy bearing holes calculates these.
+
+For the 8 mm hollow shaft
+
+The included 608 example uses an 8.15 mm wheel bore. Choose the 8 mm
+shaft preset and +0.15 mm adjustment to reproduce it. Check actual
+printed clearances. The rear face of the holder lies against the wheel
+with its bearing opening facing away. If the holder is fixed to the
+frame, leave the wheel independent so it can turn. Bolting the holder
+to the wheel makes the housing and wheel move together.
+
+Models/Updates-2.10 contains a two-arm 608 holder and matching wheel in
+STEP and STL. Both parts are modeled separately in printing orientation.
+The exported parts passed offline checks for matching holes and clearance
+for two M5 shanks and an 8 mm shaft. The dialog checks use simulated
+Fusion events. The desktop preview and printed fit need a local check.

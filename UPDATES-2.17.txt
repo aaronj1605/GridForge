@@ -1,0 +1,28 @@
+GridForge 2.17
+
+Two more bearing presets fit an 8 mm shaft. Every bearing menu shows
+the nominal inside diameter (ID), outside diameter (OD) and width (W)
+in millimeters. Custom still accepts individual measurements.
+
+    625 (5 ID × 16 OD × 5 W)
+    626 (6 ID × 19 OD × 6 W)
+    678ZZ (8 ID × 12 OD × 3.5 W)
+    688ZZ (8 ID × 16 OD × 5 W)
+    608 (8 ID × 22 OD × 7 W)
+    6000 (10 ID × 26 OD × 8 W)
+    6001 (12 ID × 28 OD × 8 W)
+
+For a quick fit check, select Bearing Mount and choose Housing only
+under Mount style. With the default +0.15 mm Seat OD adjustment,
+678ZZ gives a 12.15 mm diameter pocket 3.5 mm deep. For 688ZZ the
+pocket is 16.15 mm in diameter and 5 mm deep. Print the pocket facing
+up and check the fit with your hardware.
+
+To use both on one plate, enable Include bearing mounts, choose two
+bearings and clear Use same bearing specifications for all. Choose
+each size separately.
+The full ZIP includes STEP and STL files for both two-arm mounts and
+a 9 x 5 plate with one of each size in Models/Updates-2.17.
+
+Saved settings keep the bearing number. The longer menu labels do
+not change existing selections or fit adjustments.

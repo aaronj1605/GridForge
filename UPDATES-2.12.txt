@@ -1,0 +1,92 @@
+GridForge 2.12 | Fusion add-in
+
+This release fixes the seven issues in the 2.11 review. The standard grid
+remains 12.7 mm, M5 clearance is 5.3 mm and stock is 3.175 mm. Existing
+Fusion bodies stay as built. Use START-HERE.txt for installation.
+
+Bearing plates
+
+Split or shorten now reserves space for both rounded ends, both chamfers
+and a bridge at least 1.35 mm wide or three inner extrusion lines, whichever
+is larger. At the standard fit, adjacent end centers need at least
+5.3 + 0.4 + 0.4 + 1.35 = 7.45 mm. If two slots cannot each keep 0.9 mm of
+travel, the shorter section is dropped. The count reflects the final cuts.
+The add-in probes material beyond the rounded caps during the build.
+
+Try a 7 x 4 plate, horizontal Slot only, with a 608 bearing at X 44.45
+and Y 25.60 from Lower left. Expect eight separate slots. For a vertical
+test, use 4 x 7 and swap the coordinates. The closest openings on both
+examples measured 1.35 mm apart on the chamfered lower face. This is the
+plastic remaining between slots. Check bolt head and washer clearance
+separately if bolts will be fitted at both ends.
+
+Wheels and tires
+
+Smooth tire ID = wheel OD + Tire ID adjustment.
+Smooth tire OD = tire ID + twice the requested radial wall.
+
+On a 50.8 mm wheel, +0.10 mm fit and a 1.35 mm wall give 50.90 mm ID
+and 53.60 mm OD. Previously the wall came out 0.05 mm thinner. Positive
+fit increases the OD and negative fit reduces it. Interlocking tires
+retain the previous tooth and radial clearance calculation.
+
+When you load a named preset or Last used, the requested wall is kept.
+With the default smooth fit the new OD is 0.10 mm larger than in 2.11.
+If you compensated for the old behavior in a preset, enter the actual
+wall you want and save it again.
+
+Prior build treats old smooth tires differently. It preserves the old ID
+and OD by converting the old wall setting once. If the old wall was below
+1.35 mm, the new wall rises to 1.35 mm and the OD increases. Check the
+reported result before accepting the new part.
+
+Wheel width and tire wall now control the relevant chamfer limits. Thin
+plate stock or a smaller pitch no longer blocks a tire-only preview.
+Grid and hardware checks still apply to wheel mounting rows.
+
+GT2 pulleys
+
+Match ratio on grid checks both pulley designs, including bores and active
+mounting rows, in order of smallest center adjustment. Complete drive also
+checks the belt and optional jig. Manual counts stay as entered and report
+a conflict if the features do not fit.
+
+Try Pulley pair, Match ratio on grid, driver 1, driven 2, 3 grid spaces,
+1 mounting row and Apply rows to Driven. Expect 33T and 66T with four
+5.3 mm holes on a 25.4 mm circle on the driven pulley. A nominal 89T
+belt gives 38.040 mm centers. That is 0.060 mm closer than the 38.1 mm
+grid. Allow for adjustment and check tension on a trial assembly.
+
+Clamps
+
+Both square shapes now get the requested screw entrance and captured nut
+chamfers. A 0.40 mm hole chamfer and 0.30 mm pocket chamfer are standard.
+Slit faces remain flat. Check fastener access before printing.
+
+Revisions and saved settings
+
+Use one copy when revising. Preview appears beside the prior build so
+Cancel leaves that build visible. OK builds at the stored origin and
+hides the old bodies. To make several new copies, clear Revise in place.
+
+The generator checks the preset file before loading and again before
+saving. If the file is damaged, back up the file shown in the message.
+Repair it or rename it, then reopen the generator. If another session
+changed it, reopen the generator to reload the latest settings. A preset
+save failure is reported separately from the part build.
+
+The dialog now reuses an unchanged plan for the preview and validation
+of accessories, gears and bearing plates. Each event still reads the
+active inputs. No Fusion body is stored in the plan cache.
+
+Examples and verification
+
+Models/Updates-2.12 contains five parts, each in STEP and STL. Pick one
+format per part. The GT2 pair has two separate files per format.
+Developer/README.txt covers offline checks. Skyedive.txt steps 32 to 37
+cover the new desktop checks. Desktop Fusion behavior and printed fits
+still need local verification.
+
+For rollback, stop 2.12 and restore your complete 2.11 add-in folder.
+Restart Fusion before running the older version. Keep a copy of your
+previous profiles.json if you plan to switch between versions.

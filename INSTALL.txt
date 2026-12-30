@@ -1,0 +1,38 @@
+GridForge 2.22 Beta 12 for Autodesk Fusion
+
+Updating from GridForge 2.16 through 2.22 Beta 11
+
+Stop GridForge in Utilities > Scripts and Add-Ins, then back up the
+registered GridForge folder. Extract the ZIP and replace the contents
+of the registered folder with the contents of the new GridForge folder.
+Keep GridForge.py and GridForge.manifest directly inside that folder.
+Restart Fusion and run GridForge. Your settings stay in .gridforge in
+your home folder. You do not need to register a second copy.
+
+Copy the entire add-in folder. Replacing only GridForge.py can leave
+older modules installed and cause errors.
+
+First installation or upgrade from 2.15 or earlier
+
+1. Extract the ZIP to a permanent location. Keep the GridForge folder
+   and everything inside it together.
+2. In Utilities > Scripts and Add-Ins, stop any older add-in and
+   clear its Run on Startup checkbox. Keep its folder as a backup.
+3. Use the + button to add the new GridForge folder from your device.
+   Select GridForge.manifest if prompted for a file. Run GridForge.
+
+Check the installation
+
+Open a Part or Hybrid design with history enabled. Activate the top
+level and choose Design > Solid > Create > GridForge 2.22 Beta 12. Under Part,
+choose Channels, then Box channel. Expand Print settings near the
+bottom. Choose Upright and Slight teardrop. The summary should list
+all four walls. See UPDATES-2.18.txt for print options and examples.
+
+Only the GridForge folder is needed to run the add-in.
+
+GridForge reads earlier presets, shared defaults and preview choices
+when the corresponding new file is absent. Changes are saved under
+.gridforge in your home folder. Part exports go to GridForgeExports.
+Prior build can read settings attached to older bodies. Installing
+GridForge does not change existing designs or old preferences.

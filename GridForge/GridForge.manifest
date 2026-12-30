@@ -1,0 +1,13 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "addin",
+  "id": "cb508e17-c65d-4d24-a16c-adba27522e8b",
+  "author": "GridForge contributors",
+  "description": {
+    "": "GridForge creates printable mechanical parts on a shared grid, including beams, brackets, bearings, gears and adjustable motor plates."
+  },
+  "version": "2.22.12",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

@@ -1,0 +1,129 @@
+GridForge 2.14 for Fusion
+
+Install only one copy. See INSTALL.txt. Existing designs stay unchanged.
+For examples, open Guides/Parts-2.14.png or Models/Updates-2.14 in
+the full package. STEP files use millimeters. Import STLs as millimeters.
+
+Spacers
+
+  1. Choose Spacer > Connected circle. Standard grid is the starting
+     spacing. At one step the radius is 12.7 mm. Four holes land on a
+     25.4 mm bolt circle. The body is a continuous circular band.
+  2. Enter 5 under Spacers on circle. The dialog switches to Custom
+     spacing and keeps the radius. Enter 20 mm under Ring 1 radius for
+     the Smooth-5 example. The five holes are 72 degrees apart.
+  3. Use Ring 1 size by to enter a bolt circle diameter instead. The
+     diameter is twice the distance from the shaft to each hole center.
+     Spacer OD sets the band width around round holes. The overall OD
+     of Smooth-5 is 50 mm with 10 mm spacer OD.
+  4. Choose Narrow links between pads to save material. Link width sets
+     the curved strips and spoke width. Narrow pad junctions stay square.
+     Hole and slot edge chamfers still apply. For straight links between
+     pads choose Connected polygon. Connected grid makes rows and columns.
+
+A ring accepts 2 to 60 positions if there is room for the fasteners.
+Use up to three rings. Choose round holes, radial slots or curved slots
+per ring. Slot travel is the distance between the rounded end centers.
+A 4 mm radial travel with M5 fit makes a 9.3 x 5.3 mm slot. Arc travel
+is measured along the centerline. Optional spokes join the center hub.
+Spokes between multiple rows are required to keep one connected body.
+
+Copy last pattern
+
+  First set up a valid mounting circle on a wheel, gear, pulley,
+  circular plate or bearing mount. Switch to Spacer and click Copy
+  last pattern. This uses the latest compatible pattern seen while
+  the add-in is running. Check the source and dimensions in the dialog.
+  In pairs the first part with a mounting circle supplies the pattern.
+  Bearing mount slots use the inner bolt centers. This copies the
+  bolt pattern only. Set the spacer length, center hub and OD as needed.
+  Gear rotations must use whole degrees for copying. A five-hole pattern
+  can match a five-hole wheel at the same radius and rotation. Some
+  positions fall between points on a square grid.
+
+Box channel
+
+  Choose Box channel. Clear Match height to width for a rectangle.
+  Customize faces controls Web (bottom), Top wall, Side A (left)
+  and Side B (right). Clear Mirror top and bottom or Match A and B
+  patterns to change opposite faces separately. Internal 90 omits
+  the edge rows next to both corners. External 90 adds the selected
+  mating thickness to the offsets.
+
+  Check Include bearing mounts, then choose Bearing face. Left and
+  right gives coaxial housings on both side walls. Top and bottom
+  bearings use width and length coordinates. Side bearings use length
+  and height. Housings project outward. The layout skips conflicting
+  openings. A split through a bearing housing is blocked. Choose Closed,
+  move the bearing, or select a different pair of walls.
+
+  Print a closed channel standing on an open end if suitable for the
+  openings. Check bridges and supports in the slicer. Split into two
+  halves creates two bodies. Orient each open side up before printing.
+  The split has no built-in latches or fasteners.
+
+Adjustable-angle bracket > Custom plate
+
+  Choose up to four arcs. Measure from the pivot in mm or grid steps.
+  Use equal spacing or individual radii. Grow plate to fit adds whole
+  pitches when required. Check the final pivot coordinates in the result.
+  At 360 degrees, four bridges retain the center. Move the locking pin
+  between segments to cross a bridge.
+
+  Past last arc lengthens the arm beyond the last locking hole.
+  Behind pivot extends the opposite end. Each can be zero. Choose
+  the arm pattern for additional holes or slots. Pivot and locking
+  holes stay in place. With a bearing at the pivot, install the arm
+  on the flat face opposite the bearing housing.
+
+Gusset plate > 90 degree corner support
+
+  The triangular support has its own grid and pattern. Positions
+  too close to a wall, angled edge or bearing housing are omitted.
+  Choose Solid for the old undrilled web. Use Support placement for
+  left, right, center or both. Increase the leg dimensions if no
+  openings fit. Include bearing mounts places seats in the web.
+
+Shaft collar and axle coupling
+
+  Type the measured size directly into Shaft diameter. This selects
+  Custom shaft. With the standard +0.15 mm bore adjustment, a 20 mm
+  shaft gives a 20.15 mm printed-model bore. Use Exact bore for 20.00.
+  Presets span 3 to 50 mm. Larger custom sizes are allowed within
+  the input and geometry limits. Leave Body width and Length at 0
+  for automatic sizing. Check the result for the finished dimensions.
+  Second shaft diameter sets the other end of the coupling independently.
+  The separate Enter shaft diameters option applies one adjustment
+  to both ends. That option defaults to +0.30 mm.
+
+Beam > Beam type > Pivot / crank arm
+
+  The separate Crank arm menu entry has moved here. Use End pin,
+  Grid holes or Custom radius. Select a pivot or end bearing, set
+  the pin size and check the stroke in the result. A plain beam
+  still defaults to Standard beam. Old crank presets open here.
+  When revising an existing 2.13 connected circle, the straight
+  connecting strips are retained under Connected polygon.
+
+Pulley, Wheel and Tire, Circular plate
+
+  Choose Center type > Bearing seat for presets or Custom. Use a
+  thickness of at least 8.2 mm for one 7 mm deep 608 seat, including
+  a 1.2 mm shoulder. The default 3.175 mm disk needs thicker stock.
+  Center type also offers round, D, square and hex bores.
+
+GT2 pulleys and belts
+
+  For a 6 mm belt and 0.30 mm side play per edge, the toothed track
+  remains 6.60 mm wide. The 45 degree taper starts at the tooth tip
+  radius at the end of that track. Use 45° both for tapered flanges
+  on both sides. Check the bridges over the grooves in the slicer.
+  Older model folders contain earlier profiles. GT2-30T-45 under
+  Models/Updates-2.14 uses the revised transition.
+
+Verification
+
+  The developer checks exercise simulated Fusion controls and use
+  OpenCascade for offline solid construction, clearances and chamfers.
+  These checks cannot verify native Fusion feature creation or a
+  physical print. Test fit one part before printing a batch.
